@@ -6,7 +6,7 @@ author    = 'Iballa Burunat, Vinoo Alluri & Petri Toiviainen'
 copyright = '2026, University of Jyväskylä — MIT Licence'
 
 # Keep in step with the Zenodo release and CITATION.cff.
-release = '1.0.0'
+release = '1.0.2'
 version = '1.0'
 
 extensions = [
