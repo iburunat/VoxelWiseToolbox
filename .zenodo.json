@@ -2,7 +2,7 @@
   "title": "VoxelWise Toolbox",
   "upload_type": "software",
   "license": "MIT",
-  "version": "v1.0.1",
+  "version": "current",
   "description": "<p>A lightweight, dependency-free MATLAB library for human fMRI analysis. All brain data is held in a single fixed layout&mdash;the 228,453 in-brain voxels of the 91&times;109&times;91 MNI152 2 mm template&mdash;so the analysis functions compose freely with one another, with no wrapping or format conversion. Aimed particularly at continuous-feature and naturalistic paradigms, where the discrete-event assumptions of conventional designs do not hold.</p>",
   "notes": "If you use this toolbox, please cite both the software and the paper.",
   "creators": [
