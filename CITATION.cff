@@ -21,8 +21,8 @@ authors:
   - given-names: Petri
     family-names: Toiviainen
     affiliation: "University of Jyväskylä"
-version: 1.0.0
-date-released: "2026-11-05"
+version: 1.0.2
+date-released: "2026-12-01"
 doi: 10.5281/zenodo.19173637
 license: MIT
 repository-code: "https://github.com/iburunat/VoxelWiseToolbox"
