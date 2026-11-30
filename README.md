@@ -129,7 +129,7 @@ simulated cohorts need no scanner data at all.
 | Script | |
 |---|---|
 | `demo_preprocessing.m` | The preprocessing chain on one participant, with tSNR and tCNR reported |
-| `demo_glm.m` | Two-level GLM on a simulated cohort |
+| `demo_twolevel.m` | Two-level analysis on a simulated cohort |
 | `demo_naturalistic.m` | The full naturalistic-stimulus pipeline, end to end |
 | `demo_visualization.m` | Every display function in turn |
 
