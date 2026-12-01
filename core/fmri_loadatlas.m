@@ -44,7 +44,7 @@ atlases = {
      7, 'JHU White Matter Tractography Atlas',        20,  'Hua et al. (2008)';
      8, 'Juelich Histological Atlas',                121,  'Eickhoff et al. (2005)';
      9, 'MNI Structural Atlas',                        9,  'Collins et al. (1995); Mazziotta et al. (2001)';
-    10, 'Oxford-Imanova Striatal (structural)',        4,  'Tziortzi et al. (2011)';
+    10, 'Oxford-Imanova Striatal (structural)',        3,  'Tziortzi et al. (2011)';
     11, 'Oxford-Imanova Striatal (connectivity, 3)',   3,  'Tziortzi et al. (2011)';
     12, 'Oxford-Imanova Striatal (connectivity, 7)',   7,  'Tziortzi et al. (2011)';
     13, 'Oxford Thalamic Connectivity Probability',    7,  'Behrens et al. (2003)';
