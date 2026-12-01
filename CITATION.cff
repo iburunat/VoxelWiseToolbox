@@ -22,7 +22,7 @@ authors:
     family-names: Toiviainen
     affiliation: "University of Jyväskylä"
 version: 1.0.2
-date-released: "2026-12-01"
+date-released: "2026-12-02"
 doi: 10.5281/zenodo.19173637
 license: MIT
 repository-code: "https://github.com/iburunat/VoxelWiseToolbox"
