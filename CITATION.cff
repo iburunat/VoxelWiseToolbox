@@ -9,7 +9,7 @@ abstract: >-
   A lightweight, dependency-free MATLAB library for human fMRI analysis. All
   brain data is held in a single fixed layout — the 228453 in-brain voxels of
   the MNI152 2 mm template — so any of the 84 functions composes with any
-  other. Aimed particularly at continuous-feature and naturalistic paradigms.
+  other. Aimed particularly at naturalistic paradigms.
 type: software
 authors:
   - given-names: Iballa
