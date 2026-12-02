@@ -195,7 +195,7 @@ L{end+1} = RULE;
 % Align demo descriptions with the function entries above using the same
 % column width.
 demos = {'demo/demo_preprocessing.m',  'preprocessing chain, one participant'
-         'demo/demo_glm.m',            'two-level GLM, simulated cohort'
+         'demo/demo_twolevel.m',       'two-level analysis, simulated cohort'
          'demo/demo_visualization.m',  'every display function'
          'demo/demo_naturalistic.m',   'full naturalistic-stimulus pipeline'};
 

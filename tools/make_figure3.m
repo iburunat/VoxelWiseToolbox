@@ -6,13 +6,13 @@ function make_figure3(runs, outdir)
 % recovered, and where the two disagree. One row of three panels per
 % simulation run, so that two seeds can be shown together.
 %
-% Usage, with the struct validate_glm_recovery returns:
-%   runs = validate_glm_recovery;      % both seeds
+% Usage, with the struct validate_twolevel_recovery returns:
+%   runs = validate_twolevel_recovery;      % both seeds
 %   make_figure3(runs, '~/fig3')
 %
 % Inputs:
 %   RUNS   - Struct array, one element per simulation run (1 or 2; a third
-%            would not fit the page). validate_glm_recovery builds it. Fields:
+%            would not fit the page). validate_twolevel_recovery builds it. Fields:
 %              .truth    228453 x 1  the map the scoring runs against,
 %                                    signed. This is R_DESIGNED, the designed
 %                                    network's contribution alone. Passing
@@ -49,14 +49,14 @@ function make_figure3(runs, outdir)
 % favouring areas of successful recovery. Panels are rendered separately because
 % the toolbox viewers cannot reliably share subplot axes.
 %
-% See also: validate_glm_recovery, demo_glm, fmri_simdata, fmri_juicyslices,
+% See also: validate_twolevel_recovery, demo_twolevel, fmri_simdata, fmri_juicyslices,
 %           fmri_showselectslices, fmri_divmap
 
 NVOX = 228453;
 
 if nargin < 1 || isempty(runs)
     error('make_figure3:tooFewInputs', ...
-          'RUNS is required; validate_glm_recovery returns it.');
+          'RUNS is required; validate_twolevel_recovery returns it.');
 end
 if nargin < 2 || isempty(outdir), outdir = pwd; end
 if ~isfolder(outdir), mkdir(outdir); end
@@ -92,10 +92,10 @@ for k = 1:numel(runs)
                'hold %d elements.'], k, NVOX);
     end
 
-    % Scoring, reproducing validate_glm_recovery's definitions exactly so that the
-    % numbers printed here match the ones reported in Section 5.2. A hit is
-    % SIGN-AWARE: a surviving voxel counts only if the t statistic has the
-    % same sign as the ground truth there.
+    % Scoring, reproducing validate_twolevel_recovery's definitions exactly 
+    % so that the numbers printed here match the ones reported in Section 5.2. 
+    % A hit is SIGN-AWARE: a surviving voxel counts only if the t statistic 
+    % has the same sign as the ground truth there.
     truth_pos = truth >  r.r_detect;
     truth_neg = truth < -r.r_detect;
     truth_any = truth_pos | truth_neg;
