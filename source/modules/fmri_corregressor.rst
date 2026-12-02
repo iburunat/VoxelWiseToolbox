@@ -39,7 +39,8 @@ Examples
    % Spearman (rank-based, outlier-robust)
    r = fmri_corregressor(score, group_data, 'spearman');
 
-   % Multiple regressors at once
+   % With several regressors, each is correlated with the data separately;
+   % shared variance between them is not controlledMultiple regressors at once
    r = fmri_corregressor([regr1, regr2], data);
 
 See Also

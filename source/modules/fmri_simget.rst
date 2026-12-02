@@ -42,7 +42,7 @@ Examples
 
    % A map purely for trying the display functions: no data and no analysis,
    % just the source maps combined with chosen weights, two positive and two
-   % negative. This is NOT a statistical map; see demo_glm.
+   % negative. This is NOT a statistical map; see demo_twolevel.
    S   = fmri_vol2vect(S_3D);                      % 228453 x N_SOURCES
    map = S(:, 1:4) * [3 2.7 -3 -2.4]';
    fmri_showslices(map, 1, 2, [-4 4], [], [], 1, [], 1);

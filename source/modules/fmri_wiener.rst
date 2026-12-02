@@ -45,6 +45,8 @@ Notes
 
 Results are sensitive to the noise_level parameter. Too low: noisy output. Too high: over-smoothed, response is blurred. Values of 0.05-0.20 are typically reasonable for standard fMRI data.
 
+The estimate is conditional on the HRF supplied: a mis-specified HRF biases the recovered time course, so the result is an estimate of the latent signal under that HRF rather than a measurement of it.
+
 The deconvolution is circular: the HRF tail wraps from the end of the run into the start, so the first numel(HRF) samples of NEURAL are unreliable. Discard them, or pad BOLD before calling.
 
 References

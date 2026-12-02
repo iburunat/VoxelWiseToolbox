@@ -47,7 +47,7 @@ Examples
 Notes
 -----
 
-All inputs are z-scored internally. Y, x and Z must contain the same number of observations. In Y, observations correspond to the dimension other than the 228453-voxel dimension.
+Returns a partial correlation, not a regression coefficient. The function provides no design-matrix interface, arbitrary contrasts or omnibus F-tests. All inputs are z-scored internally. Y, x and Z must contain the same number of observations. In Y, observations correspond to the dimension other than the 228453-voxel dimension.
 
 To obtain p-values, pass RHO and the adjusted sample size to fmri_r2p. Subtract one for each confound in Z:
 

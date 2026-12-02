@@ -61,7 +61,7 @@ Notes
 
 .. code-block:: matlab
 
-   10  = Oxford-Imanova Striatal Structural Atlas (4 ROIs)
+   10  = Oxford-Imanova Striatal Structural Atlas (3 ROIs)
    11  = Oxford-Imanova Striatal Connectivity Atlas, 3 sub-regions
    12  = Oxford-Imanova Striatal Connectivity Atlas, 7 sub-regions
    13  = Oxford Thalamic Connectivity Probability Atlas (7 ROIs)
