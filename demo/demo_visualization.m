@@ -2,9 +2,11 @@
 %
 % Demonstrates all display functions using one simulated signed map and one
 % atlas label map. Only fmri_brainvideo is left commented out, because it
-% writes a file. No other files are written. Run it a section at a time
-% with Ctrl+Enter rather than all at once: the full script opens more than
-% fifty figures.
+% writes a file. No other files are written. 
+% 
+% Run it section by section with Ctrl+Enter, or straight through: with
+% INTERACTIVE = true the script pauses between sections and closes the
+% previous figures. Set it to false to open all fifty-odd figures at once.
 %
 % The data are simulated with fmri_simdata and therefore have irregular
 % spatial profiles, giving the displays a more realistic test than simple
@@ -53,6 +55,8 @@ end
 
 fprintf('=== VoxelWise Toolbox visualisation demo ===\n\n');
 
+INTERACTIVE = true;   % pause and clear figures between sections; false runs straight through
+
 %% 1. Build a signed map and an integer label map
 % -------------------------------------------------------------------------
 % The viewers take two kinds of input, so this section builds one of each.
@@ -75,7 +79,7 @@ t_lim  = 4 * t_crit;                     % colour limit, used throughout
 
 % Combine the four most widespread sources into a signed map and add weak
 % noise. Scaling the weights by T_CRIT keeps the display stable across runs.
-% This stands in for a statistical map; demo_glm computes a real one.
+% This stands in for a statistical map; demo_twolevel computes a real one.
 [~, big] = sort(sum(S > 0.1, 1), 'descend');
 weights  = 3 * t_crit * [1 0.9 -1 -0.8];
 t_map    = S(:, big(1:4)) * weights' + 0.15 * t_crit * randn(228453, 1);
@@ -103,6 +107,7 @@ region_names    = names(regions);
 % fmri_divmap builds the toolbox default for signed data; fmri_makecmap
 % builds one from anchor colours, the positions deciding where each colour
 % falls on the scale.
+nextsection(INTERACTIVE)
 
 [cmap_div, colors_pn] = fmri_divmap(256);
 
@@ -141,12 +146,15 @@ for k = 1:n
     text(ax, -0.02, 0.5, titles{k}, 'Units','normalized', 'Interpreter','none', ...
          'HorizontalAlignment','right', 'VerticalAlignment','middle', 'FontSize', 14);
 end
+
+
 %% 3. Slice mosaics
 % -------------------------------------------------------------------------
 % CLIMITS sets the colour scale. THRESHOLD (t_crit below) selects which
 % voxels are drawn at all: leave it out and every voxel is painted,
 % including the near-zero ones, so the anatomy disappears under mid-range
 % colour.
+nextsection(INTERACTIVE)
 
 figure('Name','3a. Axial mosaic, every second slice');
 fmri_showslices(t_map, 1, 2, [-t_lim t_lim], 1, 1, 1, cmap_div, t_crit);
@@ -166,12 +174,14 @@ fmri_showslices(t_map, 1, 2, [0 t_lim], 0, [], 1, cmap_hot, t_crit);
 figure('Name','3e. Integer mosaic, AAL regions, with a legend');
 fmri_showslices_int(region_map, 1, 2, colors_rg, 1, 1, region_names);
 
+
 %% 4. Slices chosen by content
 % -------------------------------------------------------------------------
 % fmri_juicyslices selects the slices containing the most suprathreshold
 % signal. The final two arguments set the threshold (t_crit) and minimum
 % separation (3), preventing neighbouring slices from being chosen from the
 % same cluster.
+nextsection(INTERACTIVE)
 
 sl_ax = fmri_juicyslices(t_map, 'axial', 6, t_crit, 3);
 fprintf('Slices carrying most signal: z = %s\n', mat2str(sl_ax));
@@ -193,6 +203,7 @@ fmri_showselectslices_int(region_map, sl_ax, colors_rg, 1, 0.85, region_names);
 % Sagittal, coronal and axial slices intersecting at one voxel, with a
 % crosshair marking it. COORD is a voxel subscript, so an MNI coordinate would
 % go through fmri_mni2sub first.
+nextsection(INTERACTIVE)
 
 [~, peak] = max(abs(t_map));                 % strongest voxel, either sign
 peak_sub  = fmri_ind2sub(peak);              % vector index -> [x y z]
@@ -209,6 +220,8 @@ fprintf('Peak voxel at MNI %s: %s\n\n', ...
 % fmri_showcortex projects the map onto the cortical surface. It has no
 % THRESHOLD argument: every voxel is coloured and CLIMITS sets the color
 % scale. Values outside the limits are capped at the end colours.
+nextsection(INTERACTIVE)
+
 climits = [-5 5];
 
 figure('Name','6a. Cortical surface');
@@ -241,6 +254,7 @@ fmri_showcortex(t_map, 41, 29, [45 10; -45 -10], climits, m, 0, cmap_div, 'metal
 %% 7. 3D isosurfaces
 % -------------------------------------------------------------------------
 % fmri_show3d draws one surface per data COLUMN, each in a single colour.
+nextsection(INTERACTIVE)
 
 % region_map is one column, so all regions come out as one coloured surface.
 figure('Name','7a. One column: all regions in one colour');
@@ -271,6 +285,7 @@ fmri_show3d([mask_pos mask_neg], 0, 90, [], [], colors_pn, 0.08, [], [], ...
 % binary map per range and a matching colormap. When rendered as surfaces,
 % the bands appear nested, with higher values inside lower ones. SURFALPHA
 % controls how much of the inner bands remain visible.
+nextsection(INTERACTIVE)
 
 [binned, bincmap] = fmri_bin(t_map, t_crit, t_lim, 5);
 fprintf('fmri_bin: %d bands, %s voxels per band\n\n', size(binned,2), ...
@@ -289,6 +304,7 @@ fmri_show3d(binned, 40, 15, [], linspace(0.25, 1, 5), bincmap, 0.08);
 % volume can be read in one image. PLANE picks the cut, STACKDIR whether the
 % slabs are rendered in a row or piled up, and the viewing angle decides how
 % obliquely the slab faces are seen.
+nextsection(INTERACTIVE)
 
 % Slices carrying the most signal in each plane.
 sl = fmri_juicyslices(t_map, 'all', 6, t_crit, 4);
@@ -341,10 +357,12 @@ set(gcf, 'Name','9f. Slabs tiling the gaps, with shell');
 % without brain shell (maskalpha = 0)
 fmri_braincake(t_map, -90, 10, 1, slices, thickness, 1, 0, [-5 5], [45 30; -45 30], 5, cmap_hotcold);
 set(gcf, 'Name','9g. The same, no shell');
+
 %% 10. Atlas and Brodmann renderings
 % -------------------------------------------------------------------------
 % fmri_atlas prints the atlases and their numbers. fmri_show3datlas renders the
 % regions of one atlas, each in its own colour, with a legend.
+nextsection(INTERACTIVE)
 
 fmri_atlas
 
@@ -383,6 +401,7 @@ fmri_show3dba(atlas == 3, -90, 90,[],[],[],[],[],0);
 % fmri_regiontable returns one binary map per cluster in CLUS, and for each
 % cluster one binary map per atlas region it covers in ROI, with the region
 % names in LIST. The columns can be passed directly to any viewer.
+nextsection(INTERACTIVE)
 
 cs = 20;                                   % smallest cluster reported
 [clust, ~, ROI, list, ~, clus] = fmri_regiontable(t_map <= -t_crit, t_map, cs, 5, 1);
@@ -415,6 +434,7 @@ fmri_showselectslices_int(ROI{c}, sl2, colors_rg2, 1, [], list{c});
 % smooth and strictly positive map, so a sequential colormap is
 % appropriate. THRESHOLD = 0 shows all finite voxels, including
 % the seed at distance zero.
+nextsection(INTERACTIVE)
 
 seed_mni = [-42 -68 52];                           % left angular gyrus
 seed     = fmri_sub2ind(fmri_mni2sub(seed_mni));   % mm -> voxel subscript -> vector index
@@ -442,6 +462,7 @@ fmri_showcortex(D, 38, 30, [45 120; -45 120], [0 max(D)], ...
 % Some viewers can draw legends from LABELS. If the legend becomes crowded,
 % use fmri_createlegend to create a separate, exportable legend for the final
 % figure layout (e.g., a graphics editor).
+nextsection(INTERACTIVE)
 
 legend_rg = fmri_createlegend(list{c}(:), colors_rg2, ...
                               'Title', sprintf('Cluster %d regions', c), ...
@@ -493,6 +514,8 @@ set(gcf, 'Name','13b2. Colour scale, cmap_hot');
 % Every viewer also accepts a single options struct. Each viewer uses the
 % fields it recognises and ignores the rest. Define options once to keep
 % colour limits, colormaps, and thresholds consistent across figures.
+nextsection(INTERACTIVE)
+
 p = fmri_makevizpar('climits', [-t_lim t_lim], 'threshold', t_crit, ...
                     'cmap', cmap_div, 'color', colors_rg, ...
                     'labels', region_names, 'overlayalpha', 0.85, ...
@@ -512,3 +535,12 @@ figure('Name','15d. Selected slices, integer map, same struct');
 fmri_showselectslices_int(region_map, p);
 
 fprintf('=== Visualization demo complete ===\n');
+
+
+%%
+function nextsection(interactive)
+if ~interactive || isempty(findall(0, 'Type', 'figure')), return; end
+fprintf('--- press any key to continue ---\n');
+pause
+close all
+end

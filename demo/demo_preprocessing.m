@@ -26,11 +26,11 @@
 % folder. The MAT file contains the regressors, correlation map and run
 % metadata, but not the full preprocessed dataset.
 %
-% This demo and demo_glm are independent and can be run in either order.
-% demo_glm simulates its own 20-participant dataset and does not load this
+% This demo and demo_twolevel are independent and can be run in either order.
+% demo_twolevel simulates its own 20-participant dataset and does not load this
 % demo's output.
 %
-% See also: demo_tempsmooth, demo_naturalistic, demo_glm
+% See also: demo_tempsmooth, demo_naturalistic, demo_twolevel
 
 clear;
 close all;
