@@ -31,9 +31,9 @@ function c = fmri_corregressor(regr, data, method)
 %   % Spearman (rank-based, outlier-robust)
 %   r = fmri_corregressor(score, group_data, 'spearman');
 %
-%   % With several regressors, each is correlated with the data separately; 
-%   % shared variance between them is not controlledMultiple regressors at once
-%   r = fmri_corregressor([regr1, regr2], data); 
+%   % With several regressors, each is correlated with the data separately;
+%   % shared variance between them is not controlled.
+%   r = fmri_corregressor([regr1, regr2], data);
 %
 % See also: fmri_corrvoldata, fmri_xcorr, fmri_r2p, fmri_partcorr
 
