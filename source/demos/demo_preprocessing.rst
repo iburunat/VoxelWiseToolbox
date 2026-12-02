@@ -26,10 +26,10 @@ Voxelwise CNR is reported after preprocessing as a signal-quality summary.
 
 The demo writes demo_motion_params.txt and demo_data.mat to the current folder. The MAT file contains the regressors, correlation map and run metadata, but not the full preprocessed dataset.
 
-This demo and demo_glm are independent and can be run in either order. demo_glm simulates its own 20-participant dataset and does not load this demo's output.
+This demo and demo_twolevel are independent and can be run in either order. demo_twolevel simulates its own 20-participant dataset and does not load this demo's output.
 
 See Also
 --------
 
-:doc:`demo_tempsmooth <demo_tempsmooth>` · :doc:`demo_naturalistic <demo_naturalistic>` · :doc:`demo_glm <demo_glm>`
+:doc:`demo_tempsmooth <demo_tempsmooth>` · :doc:`demo_naturalistic <demo_naturalistic>` · :doc:`demo_twolevel <demo_twolevel>`
 

@@ -6,7 +6,9 @@ demo_visualization
 Description
 -----------
 
-Demonstrates all display functions using one simulated signed map and one atlas label map. Only fmri_brainvideo is left commented out, because it writes a file. No other files are written. Run it a section at a time with Ctrl+Enter rather than all at once: the full script opens more than fifty figures.
+Demonstrates all display functions using one simulated signed map and one atlas label map. Only fmri_brainvideo is left commented out, because it writes a file. No other files are written.
+
+Run it section by section with Ctrl+Enter, or straight through: with INTERACTIVE = true the script pauses between sections and closes the previous figures. Set it to false to open all fifty-odd figures at once.
 
 The data are simulated with fmri_simdata and therefore have irregular spatial profiles, giving the displays a more realistic test than simple geometric shapes.
 
