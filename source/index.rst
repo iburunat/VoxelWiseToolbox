@@ -9,8 +9,8 @@ voxel-wise vector, used by every function.
 Any function therefore composes with any other, without data wrapping, format
 conversion or framework-specific structures. It complements existing
 preprocessing pipelines rather than replacing them, and is aimed particularly at
-continuous-feature and naturalistic paradigms, where the discrete-event
-assumptions of conventional designs do not hold.
+naturalistic paradigms, where the discrete-event assumptions of conventional 
+designs do not hold.
 
 .. Both .svg and .png are shipped and the extension is left as ".*" on
    purpose: Sphinx picks the SVG for HTML and the PNG for the PDF build,
@@ -83,7 +83,7 @@ If you use the toolbox, please cite the paper and the archived release.
 Burunat, I., Alluri, V. & Toiviainen, P. (in preparation, 2026). *VoxelWise
 Toolbox: transparent and composable fMRI analysis in base MATLAB.*
 
-Burunat, I., Alluri, V. & Toiviainen, P. (2026). *VoxelWise Toolbox* (v1.0.0).
+Burunat, I., Alluri, V. & Toiviainen, P. (2026). *VoxelWise Toolbox* (v1.0.2).
 Zenodo. https://doi.org/10.5281/zenodo.19173637
 
 Additional resources
