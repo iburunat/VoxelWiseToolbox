@@ -34,11 +34,11 @@ The toolbox is designed to be **inspectable**. Every function is a single
 readable `.m` file. There are no compiled binaries, no pipeline objects and no
 hidden state. To understand what the toolbox does, you read the code.
 
-All brain data is held in one fixed layout: the **228,453 in-brain voxels** of
-the 91×109×91 MNI152 2 mm template, as a `228453 × T` matrix, with `T = 1` for
-a single brain map. Because there is no wrapper object or batch structure, the
-output of any function is valid input to any other. Conversion to and from
-volume form is lossless, via `fmri_vol2vect` and `fmri_vect2vol`.
+All brain data is held in one fixed layout: the in-brain voxels of the **91×109×91 
+MNI152 2 mm template**, stored as a `228453 × T` matrix (T = 1 for a single brain map). 
+Because there is no wrapper object or batch structure, the output of any function is 
+valid input to any other. Conversion to and from volume form is lossless, via 
+`fmri_vol2vect` and `fmri_vect2vol`.
 
 ## Requirements
 
